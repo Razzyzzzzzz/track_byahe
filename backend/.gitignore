@@ -1,0 +1,6 @@
+.env
+vendor/
+storage/logs/*
+storage/uploads/*
+storage/ratelimit/*
+!storage/**/.gitkeep

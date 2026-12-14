@@ -1,0 +1,10 @@
+{
+  "name": "BiyaheTrack", "short_name": "BiyaheTrack",
+  "description": "Real-time commuter tracking for local transport.",
+  "start_url": "/", "scope": "/", "display": "standalone", "orientation": "portrait",
+  "background_color": "#EDF1EF", "theme_color": "#F5B700",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

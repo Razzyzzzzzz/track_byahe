@@ -1,0 +1,1605 @@
+{
+ "info": {
+  "name": "BiyaheTrack API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+  "description": "Run '0 \u00b7 Start here' first. Postman keeps the session cookie; re-run GET csrf after every login/logout."
+ },
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "http://localhost/biyahetrack-backend/public/api"
+  },
+  {
+   "key": "csrf",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "0 \u00b7 Start here",
+   "item": [
+    {
+     "name": "GET csrf (run first, and after login/logout)",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/csrf",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "csrf"
+       ],
+       "query": []
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const d = pm.response.json().data; if (d && d.csrf_token) pm.collectionVariables.set('csrf', d.csrf_token);"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Auth",
+   "item": [
+    {
+     "name": "Register commuter",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/register",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "register"
+       ],
+       "query": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const d = pm.response.json().data; if (d && d.csrf_token) pm.collectionVariables.set('csrf', d.csrf_token);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Login admin",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/login",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "login"
+       ],
+       "query": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"admin@biyahetrack.test\",\n  \"password\": \"password123\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const d = pm.response.json().data; if (d && d.csrf_token) pm.collectionVariables.set('csrf', d.csrf_token);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Login driver1",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/login",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "login"
+       ],
+       "query": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"driver1@biyahetrack.test\",\n  \"password\": \"password123\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const d = pm.response.json().data; if (d && d.csrf_token) pm.collectionVariables.set('csrf', d.csrf_token);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Login commuter1",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/login",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "login"
+       ],
+       "query": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"commuter1@biyahetrack.test\",\n  \"password\": \"password123\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const d = pm.response.json().data; if (d && d.csrf_token) pm.collectionVariables.set('csrf', d.csrf_token);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Me",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/me",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "me"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Update me",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/me",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "me"
+       ],
+       "query": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"New Name\",\n  \"language\": \"fil\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Change password",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/password/change",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "password",
+        "change"
+       ],
+       "query": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"current_password\": \"password123\",\n  \"new_password\": \"password456\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Logout",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/logout",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "logout"
+       ],
+       "query": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Public",
+   "item": [
+    {
+     "name": "Config",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/config",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "config"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Routes",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/routes",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "routes"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Route detail",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/routes/1",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "routes",
+        "1"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Route stops",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/routes/1/stops",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "routes",
+        "1",
+        "stops"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Search stops",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/stops?q=sabang",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "stops"
+       ],
+       "query": [
+        {
+         "key": "q",
+         "value": "sabang"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Stop arrivals",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/stops/3/arrivals",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "stops",
+        "3",
+        "arrivals"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Live vehicles",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/vehicles/live",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "vehicles",
+        "live"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Live vehicles (filtered)",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/vehicles/live?type=jeep&only_available=true",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "vehicles",
+        "live"
+       ],
+       "query": [
+        {
+         "key": "type",
+         "value": "jeep"
+        },
+        {
+         "key": "only_available",
+         "value": "true"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Announcements",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/announcements",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "announcements"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Shared ride (token)",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/share/PASTE_TOKEN",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "share",
+        "PASTE_TOKEN"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Route finder",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/route-finder?from_lat=14.9535&from_lng=120.9005&to_lat=14.9340&to_lng=120.8795&discount=true",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "route-finder"
+       ],
+       "query": [
+        {
+         "key": "from_lat",
+         "value": "14.9535"
+        },
+        {
+         "key": "from_lng",
+         "value": "120.9005"
+        },
+        {
+         "key": "to_lat",
+         "value": "14.9340"
+        },
+        {
+         "key": "to_lng",
+         "value": "120.8795"
+        },
+        {
+         "key": "discount",
+         "value": "true"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Commuter",
+   "item": [
+    {
+     "name": "Favorites",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/favorites",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "favorites"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Add favorite stop + alert",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/favorites",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "favorites"
+       ],
+       "query": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"stop_id\": 3,\n  \"alert_minutes\": 5\n}"
+      }
+     }
+    },
+    {
+     "name": "Delete favorite",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/favorites/1",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "favorites",
+        "1"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Search history",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/search-history",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "search-history"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Recent trips",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/trips/recent",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "trips",
+        "recent"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Rate trip",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/ratings",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "ratings"
+       ],
+       "query": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"trip_id\": 1,\n  \"stars\": 5,\n  \"tags\": [\n    \"Safe driving\",\n    \"Clean\"\n  ],\n  \"comment\": \"Great ride\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Report (JSON, no photo)",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/reports",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "reports"
+       ],
+       "query": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"type\": \"overcharging\",\n  \"description\": \"Charged more than the posted fare.\",\n  \"trip_id\": 1\n}"
+      }
+     }
+    },
+    {
+     "name": "Lost item",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/lost-items",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "lost-items"
+       ],
+       "query": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"trip_id\": 1,\n  \"description\": \"Black umbrella\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Share ride",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/share-ride",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "share-ride"
+       ],
+       "query": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"trip_id\": 1\n}"
+      }
+     }
+    },
+    {
+     "name": "Notifications",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/notifications",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "notifications"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Mark all read",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/notifications/read",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "notifications",
+        "read"
+       ],
+       "query": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Driver",
+   "item": [
+    {
+     "name": "Vehicles + routes",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/driver/vehicles",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "driver",
+        "vehicles"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Start trip",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/trips/start",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "trips",
+        "start"
+       ],
+       "query": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"vehicle_id\": 1,\n  \"route_id\": 1\n}"
+      }
+     }
+    },
+    {
+     "name": "Send location (batch)",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/location",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "location"
+       ],
+       "query": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"points\": [\n    {\n      \"lat\": 14.954,\n      \"lng\": 120.9012,\n      \"speed\": 12,\n      \"heading\": 210,\n      \"accuracy\": 8\n    },\n    {\n      \"lat\": 14.9538,\n      \"lng\": 120.9009,\n      \"speed\": 14,\n      \"accuracy\": 8\n    }\n  ]\n}"
+      }
+     }
+    },
+    {
+     "name": "Set seats",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/trips/1/seats",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "trips",
+        "1",
+        "seats"
+       ],
+       "query": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"seat_status\": \"few\"\n}"
+      }
+     }
+    },
+    {
+     "name": "SOS",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/sos",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "sos"
+       ],
+       "query": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"lat\": 14.954,\n  \"lng\": 120.9012\n}"
+      }
+     }
+    },
+    {
+     "name": "End trip",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/trips/end",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "trips",
+        "end"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "History",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/driver/history",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "driver",
+        "history"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Ratings",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/driver/ratings",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "driver",
+        "ratings"
+       ],
+       "query": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Operator",
+   "item": [
+    {
+     "name": "Overview",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/operator/overview",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "operator",
+        "overview"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Add vehicle",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/operator/vehicles",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "operator",
+        "vehicles"
+       ],
+       "query": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"operator_id\": 1,\n  \"plate_no\": \"NEW 123\",\n  \"type\": \"jeep\",\n  \"capacity\": 18\n}"
+      }
+     }
+    },
+    {
+     "name": "Assign driver",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/operator/vehicles/4/driver",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "operator",
+        "vehicles",
+        "4",
+        "driver"
+       ],
+       "query": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"driver_email\": \"driver2@biyahetrack.test\"\n}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Admin",
+   "item": [
+    {
+     "name": "Dashboard",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/admin/dashboard",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "dashboard"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Live monitoring",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/admin/live",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "live"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Routes",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/admin/routes",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "routes"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Create route",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/admin/routes",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "routes"
+       ],
+       "query": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Test\",\n  \"code\": \"T-1\",\n  \"origin_name\": \"A\",\n  \"destination_name\": \"B\",\n  \"points\": [\n    {\n      \"lat\": 14.95,\n      \"lng\": 120.9\n    },\n    {\n      \"lat\": 14.96,\n      \"lng\": 120.91\n    }\n  ],\n  \"stops\": [\n    {\n      \"name\": \"S1\",\n      \"lat\": 14.95,\n      \"lng\": 120.9\n    },\n    {\n      \"name\": \"S2\",\n      \"lat\": 14.96,\n      \"lng\": 120.91\n    }\n  ]\n}"
+      }
+     }
+    },
+    {
+     "name": "Update route",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/admin/routes/1",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "routes",
+        "1"
+       ],
+       "query": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"base_fare\": 14\n}"
+      }
+     }
+    },
+    {
+     "name": "Drivers",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/admin/drivers?status=pending",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "drivers"
+       ],
+       "query": [
+        {
+         "key": "status",
+         "value": "pending"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Approve driver",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/admin/drivers/11/approve",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "drivers",
+        "11",
+        "approve"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Users",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/admin/users?role=commuter",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "users"
+       ],
+       "query": [
+        {
+         "key": "role",
+         "value": "commuter"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Vehicles",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/admin/vehicles",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "vehicles"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Announcements",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/admin/announcements",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "announcements"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Create announcement",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/admin/announcements",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "announcements"
+       ],
+       "query": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"title\": \"Route 2 closed due to flood\",\n  \"body\": \"Use BAL-1 instead.\",\n  \"route_id\": 2,\n  \"starts_at\": \"2026-12-14 06:00:00\",\n  \"ends_at\": \"2026-12-15 06:00:00\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Reports",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/admin/reports",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "reports"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Update report",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/admin/reports/1",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "reports",
+        "1"
+       ],
+       "query": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"status\": \"investigating\",\n  \"admin_note\": \"Contacting the driver.\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Analytics",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/admin/analytics",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "analytics"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Trips",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/admin/trips",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "trips"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Trip replay",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/admin/trips/1/replay",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "trips",
+        "1",
+        "replay"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Export CSV",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/admin/export?type=trips&format=csv",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "export"
+       ],
+       "query": [
+        {
+         "key": "type",
+         "value": "trips"
+        },
+        {
+         "key": "format",
+         "value": "csv"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Export PDF",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/admin/export?type=reports&format=pdf",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "export"
+       ],
+       "query": [
+        {
+         "key": "type",
+         "value": "reports"
+        },
+        {
+         "key": "format",
+         "value": "pdf"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Settings",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/admin/settings",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "settings"
+       ],
+       "query": []
+      }
+     }
+    },
+    {
+     "name": "Update settings",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/admin/settings",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "settings"
+       ],
+       "query": []
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"offline_threshold_sec\": 60\n}"
+      }
+     }
+    },
+    {
+     "name": "Audit log",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/admin/audit",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "audit"
+       ],
+       "query": []
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

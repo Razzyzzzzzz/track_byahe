@@ -1,0 +1,11 @@
+Options -Indexes
+RewriteEngine On
+# Pass Authorization/CSRF headers through
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
+# SSE: avoid mod_deflate buffering
+<IfModule mod_env.c>
+  SetEnvIf Request_URI "^/api/stream" no-gzip=1
+</IfModule>
